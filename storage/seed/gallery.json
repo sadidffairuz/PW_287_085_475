@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "title": "Rafting di sungai grade 3",
+    "category": "rafting",
+    "image": "https://baturafting.co.id/wp-content/uploads/2020/02/94a6db027ef81c24ff7edae10bb535e6.jpg",
+    "created_at": "2026-09-01T08:00:00+07:00"
+  },
+  {
+    "id": 2,
+    "title": "Rombongan rafting",
+    "category": "rafting",
+    "image": "https://baturafting.co.id/wp-content/uploads/2021/12/DSC_0213.jpg",
+    "created_at": "2026-09-01T08:00:00+07:00"
+  },
+  {
+    "id": 3,
+    "title": "Sesi outbound tim",
+    "category": "outbound",
+    "image": "https://baturafting.co.id/wp-content/uploads/2020/01/DSC_0003.jpg",
+    "created_at": "2026-09-01T08:00:00+07:00"
+  },
+  {
+    "id": 4,
+    "title": "Permainan outbound",
+    "category": "outbound",
+    "image": "https://baturafting.co.id/wp-content/uploads/2018/02/DSC_0259-FILEminimizer.jpg",
+    "created_at": "2026-09-01T08:00:00+07:00"
+  },
+  {
+    "id": 5,
+    "title": "Arena paintball",
+    "category": "paintball",
+    "image": "https://baturafting.co.id/wp-content/uploads/2018/02/DSC01443-FILEminimizer.jpg",
+    "created_at": "2026-09-01T08:00:00+07:00"
+  },
+  {
+    "id": 6,
+    "title": "Paintball war games",
+    "category": "paintball",
+    "image": "https://baturafting.co.id/wp-content/uploads/2018/03/optimise-DSC_0047-FILEminimizer.jpg",
+    "created_at": "2026-09-01T08:00:00+07:00"
+  }
+]
