@@ -1,0 +1,22 @@
+.DS_Store
+Thumbs.db
+laravel/.env
+laravel/vendor/
+laravel/node_modules/
+
+# Laravel
+laravel/.env.*
+!laravel/.env.example
+laravel/storage/*.key
+laravel/storage/framework/
+laravel/storage/logs/
+laravel/bootstrap/cache/
+
+# Dependencies
+laravel/vendor/
+laravel/node_modules/
+
+# IDE
+.idea/
+.vscode/
+
