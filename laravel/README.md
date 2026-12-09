@@ -118,3 +118,7 @@ Backend Laravel baru tidak menghapus atau menimpa implementasi lama. Halaman uta
 - gambar 404: jalankan `php artisan storage:link`, pastikan file ada di `storage/app/public/programs`.
 - route API tidak muncul: pastikan `routes/api.php` dan konfigurasi `bootstrap/app.php` ada, lalu jalankan `php artisan route:list --path=api`.
 - token invalid: periksa `JWT_SECRET` dan login ulang setelah mengganti secret.
+
+## Week 13 — CORS & API Integration
+
+Konfigurasi CORS tersedia di `config/cors.php`. Atur `CORS_ALLOWED_ORIGINS` di `.env` untuk origin frontend, misalnya `http://localhost:5500,http://127.0.0.1:5500`. Frontend terpisah tersedia di folder `../frontend-week13/`; panduan lengkap menjalankan dan menguji integrasi ada di `../WEEK13-GUIDE.md`.

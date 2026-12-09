@@ -1,15 +1,16 @@
 .DS_Store
 Thumbs.db
-laravel/.env
-laravel/vendor/
-laravel/node_modules/
 
-# Laravel
+# Laravel environment
+laravel/.env
 laravel/.env.*
 !laravel/.env.example
+
+# Laravel runtime
 laravel/storage/*.key
 laravel/storage/framework/
 laravel/storage/logs/
+laravel/storage/app/public/programs/
 laravel/bootstrap/cache/
 
 # Dependencies
@@ -19,4 +20,3 @@ laravel/node_modules/
 # IDE
 .idea/
 .vscode/
-

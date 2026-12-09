@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ExploreHub · Week 13 API Integration</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#top">Explore<span>Hub</span></a><div class="top-actions"><span id="connection" class="status">Belum terhubung</span><button id="logoutBtn" class="btn ghost" hidden>Logout</button></div></header>
+<main id="top" class="container">
+  <section class="hero"><div class="eyebrow">WEEK 13 · FULL-STACK INTEGRATION</div><h1>Petualangan dimulai dari sini.</h1><p>Kelola program ExploreHub melalui REST API Laravel. Data katalog dimuat langsung dari database.</p><div class="hero-meta"><span>REST API</span><span>CORS</span><span>JWT AUTH</span><span>CRUD</span></div></section>
+
+  <section class="panel connection-panel">
+    <div><div class="eyebrow dark">API CONNECTION</div><h2>Pengaturan koneksi</h2><p class="muted">Alamat backend Laravel yang menjalankan API.</p></div>
+    <div class="connection-form"><label for="apiBase">Base URL API</label><div class="inline"><input id="apiBase" type="url" value="http://127.0.0.1:8000" placeholder="http://127.0.0.1:8000"><button id="connectBtn" class="btn primary">Hubungkan & Muat Data</button></div><small>Frontend dijalankan melalui Live Server port 5500 agar pengujian CORS dapat dilakukan.</small></div>
+  </section>
+
+  <section class="panel auth-panel" id="authPanel">
+    <div><div class="eyebrow dark">ADMIN ACCESS · JWT</div><h2>Login untuk mengelola program</h2><p class="muted">Gunakan akun admin demo dari DatabaseSeeder.</p></div>
+    <form id="loginForm" class="login-form"><label>Email<input name="email" type="email" value="admin@explorehub.test" required></label><label>Password<input name="password" type="password" value="password" required></label><button class="btn primary" type="submit">Login</button><div id="loginMessage" class="message" aria-live="polite"></div></form>
+  </section>
+
+  <section class="section-heading"><div><div class="eyebrow dark">EXPLORE THE COLLECTION</div><h2>Program petualangan</h2><p class="muted">Daftar ini diambil dari endpoint <code>GET /api/adventure-programs</code>.</p></div><div class="toolbar"><input id="searchInput" type="search" placeholder="Cari program..." aria-label="Cari program"><button id="refreshBtn" class="btn ghost">↻ Refresh</button><button id="addBtn" class="btn primary" disabled>+ Tambah program</button></div></section>
+  <div id="notice" class="notice" role="status">Hubungkan frontend ke Laravel untuk memuat data program.</div>
+  <section id="programGrid" class="program-grid" aria-live="polite"><div class="empty">Menunggu koneksi API...</div></section>
+
+  <section class="panel api-info"><div><div class="eyebrow dark">INTEGRATION FLOW</div><h2>Bagaimana aplikasi bekerja?</h2></div><div class="flow"><div><b>01</b><strong>Frontend</strong><small>Fetch API</small></div><div><b>02</b><strong>CORS</strong><small>Browser check</small></div><div><b>03</b><strong>Laravel</strong><small>REST endpoint</small></div><div><b>04</b><strong>Database</strong><small>MySQL + Eloquent</small></div><div><b>05</b><strong>JSON</strong><small>Update UI</small></div></div></section>
+  <footer>ExploreHub · Week 13 — CORS & API Integration</footer>
+</main>
+
+<dialog id="programDialog" class="dialog">
+  <form id="programForm" enctype="multipart/form-data">
+    <div class="dialog-head"><div><div class="eyebrow dark">PROGRAM MANAGEMENT</div><h2 id="dialogTitle">Tambah program</h2></div><button type="button" id="closeDialog" class="close" aria-label="Tutup">×</button></div>
+    <input type="hidden" name="id"><div class="form-grid">
+      <label class="wide">Nama program<input name="title" required maxlength="180" placeholder="Contoh: Rafting Sungai Serayu"></label>
+      <label>Slug<input name="slug" required maxlength="200" placeholder="rafting-sungai-serayu"></label>
+      <label>Kategori<select name="category_id" id="categorySelect" required><option value="">Muat kategori...</option></select></label>
+      <label>Destinasi<select name="destination_id" id="destinationSelect" required><option value="">Muat destinasi...</option></select></label>
+      <label>Harga (Rp)<input name="price" type="number" min="0" required placeholder="250000"></label>
+      <label>Durasi<input name="duration" required placeholder="3 jam"></label>
+      <label>Tingkat kesulitan<input name="difficulty" required placeholder="Menengah"></label>
+      <label>Status<select name="status"><option value="available">available</option><option value="limited">limited</option><option value="full">full</option><option value="inactive">inactive</option></select></label>
+      <label>Kuota harian<input name="daily_quota" placeholder="10 slot / hari"></label>
+      <label>Gambar <span id="imageRequired">(wajib)</span><input name="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <label class="wide">Deskripsi<textarea name="description" rows="4" required placeholder="Jelaskan pengalaman petualangan..."></textarea></label>
+      <label class="wide">Fasilitas <small>Pisahkan dengan koma</small><input name="facilities_text" placeholder="Pemandu, Peralatan keselamatan, Dokumentasi"></label>
+    </div>
+    <div class="form-note">Gambar JPG, PNG, atau WEBP maksimal 2 MB. Saat mengedit, gambar boleh dikosongkan untuk mempertahankan gambar sebelumnya.</div>
+    <div id="formMessage" class="message" aria-live="polite"></div>
+    <div class="dialog-actions"><button type="button" id="cancelDialog" class="btn ghost">Batal</button><button type="submit" id="saveBtn" class="btn primary">Simpan program</button></div>
+  </form>
+</dialog>
+<script src="assets/app.js"></script>
+</body></html>
