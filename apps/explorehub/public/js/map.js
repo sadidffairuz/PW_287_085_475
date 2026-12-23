@@ -1,4 +1,4 @@
-const activities = [
+﻿const activities = [
   {name:"Rafting Sungai Brantas", city:"Batu, Jawa Timur", type:"air", lat:-7.883, lng:112.526, price:"Mulai Rp95.000/orang"},
   {name:"Trekking Bromo", city:"Probolinggo, Jawa Timur", type:"alam", lat:-7.942, lng:112.953, price:"Mulai Rp175.000/orang"},
   {name:"Offroad Merapi", city:"Yogyakarta", type:"adrenalin", lat:-7.540, lng:110.446, price:"Mulai Rp550.000/jeep"},
@@ -35,7 +35,7 @@ function renderMarkers(type="all") {
         <strong style="font:700 15px Manrope">${a.name}</strong>
         <div style="font-size:11px;color:#6d7478;margin:5px 0 8px">${a.city}</div>
         <div style="font-weight:700;font-size:12px;margin-bottom:10px">${a.price}</div>
-        <a href="booking.php?activity=${encodeURIComponent(a.name)}&destination=${encodeURIComponent(a.city)}"
+        <a href="/booking?activity=${encodeURIComponent(a.name)}&destination=${encodeURIComponent(a.city)}"
            style="display:inline-block;background:#263b31;color:#fff;padding:8px 11px;border-radius:4px;font-size:11px;font-weight:800">
           Lihat & Booking →
         </a>
@@ -95,3 +95,4 @@ function searchCity() {
   map.flyTo([lat,lng], zoom, {duration:1.2});
   document.querySelector("#mapResult span").textContent = `Menampilkan area ${key.charAt(0).toUpperCase()+key.slice(1)}.`;
 }
+
